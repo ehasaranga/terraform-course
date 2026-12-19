@@ -1,0 +1,29 @@
+# Makes Floci's load balancer reachable at http://localhost:6001
+#
+# Browser -> localhost:6001 -> this forwarder -> Floci load balancer (port 80)
+#
+# Floci must already be running. From this folder:
+#   Start:  docker compose up -d
+#   Remove: docker compose down
+#
+# "Empty reply" means no load balancer exists yet: run terraform apply first.
+
+name: floci-lb-forward
+
+services:
+  lb-forward:
+    image: alpine/socat
+    container_name: lb-forward
+    restart: unless-stopped
+    command: tcp-listen:80,fork,reuseaddr tcp-connect:floci:80
+    ports:
+      - "127.0.0.1:6001:80" # your computer's port : load balancer's port
+    networks:
+      - floci-vpc
+
+networks:
+  floci-vpc:
+    # Created by Floci for the default VPC, so Compose must not create or delete it.
+    # If it is "not found", run `docker network ls` and look for floci-aws-vpc-...
+    external: true
+    name: floci-aws-vpc-4566-us-east-1-vpc-default-us-east-1
