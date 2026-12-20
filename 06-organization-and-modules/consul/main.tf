@@ -28,9 +28,15 @@ provider "aws" {
 ## deploying with the defaults here as an example of the power
 ## of modules.
 ##
-## REPO: https://github.com/hashicorp/terraform-aws-consul
+## REPO: https://registry.terraform.io/modules/hashicorp/consul/aws/0.11.0
 ##
 ############################################################
-module "consul" {
-  source = "git@github.com:hashicorp/terraform-aws-consul.git"
+# Local copy of hashicorp/consul/aws v0.11.0, patched for AWS provider v6
+module "consul_cluster" {
+  source = "./modules/consul"
+
+  cluster_name = "demo"
+  vpc_id       = "vpc-default-us-east-1"
+  num_servers  = 5
+  num_clients  = 3
 }
