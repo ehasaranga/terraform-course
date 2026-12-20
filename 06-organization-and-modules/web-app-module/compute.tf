@@ -5,7 +5,7 @@ resource "aws_instance" "instance_1" {
   user_data       = <<-EOF
               #!/bin/bash
               echo "Hello, World 1" > index.html
-              python3 -m http.server 8080 &
+              python3 -m http.server 8080 > /dev/null 2>&1 &
               EOF
 }
 
@@ -16,6 +16,6 @@ resource "aws_instance" "instance_2" {
   user_data       = <<-EOF
               #!/bin/bash
               echo "Hello, World 2" > index.html
-              python3 -m http.server 8080 &
+              python3 -m http.server 8080 > /dev/null 2>&1 &
               EOF
 }
