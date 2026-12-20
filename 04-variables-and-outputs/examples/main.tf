@@ -10,7 +10,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 3.0"
+      version = "~> 6.75"
     }
   }
 }
@@ -19,6 +19,7 @@ provider "aws" {
   region = "us-east-1"
 }
 
+#local variables
 locals {
   extra_tag = "extra-tag"
 }
@@ -39,9 +40,9 @@ resource "aws_db_instance" "db_instance" {
   engine              = "postgres"
   engine_version      = "12"
   instance_class      = "db.t2.micro"
-  name                = "mydb"
-  username            = var.db_user
-  password            = var.db_pass
+  db_name             = "mydb"
+  username            = var.db_user # terraform apply -var="db_user=admin" -var="db_pass=admin123"
+  password            = var.db_pass # senstive variable
   skip_final_snapshot = true
 }
 

@@ -12,7 +12,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 3.0"
+      version = "~> 6.75"
     }
   }
 }
@@ -29,7 +29,7 @@ resource "aws_instance" "instance_1" {
   user_data       = <<-EOF
               #!/bin/bash
               echo "Hello, World 1" > index.html
-              python3 -m http.server 8080 &
+              python3 -m http.server 8080 > /dev/null 2>&1 &
               EOF
 }
 
@@ -40,7 +40,7 @@ resource "aws_instance" "instance_2" {
   user_data       = <<-EOF
               #!/bin/bash
               echo "Hello, World 2" > index.html
-              python3 -m http.server 8080 &
+              python3 -m http.server 8080 > /dev/null 2>&1 &
               EOF
 }
 
@@ -209,7 +209,7 @@ resource "aws_db_instance" "db_instance" {
   engine              = "postgres"
   engine_version      = "12"
   instance_class      = "db.t2.micro"
-  name                = var.db_name
+  db_name             = var.db_name
   username            = var.db_user
   password            = var.db_pass
   skip_final_snapshot = true
