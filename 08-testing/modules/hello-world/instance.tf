@@ -5,7 +5,7 @@ resource "aws_instance" "instance" {
   user_data       = <<-EOF
               #!/bin/bash
               echo "Hello, World" > index.html
-              python3 -m http.server 8080 &
+              python3 -m http.server 8080 > /dev/null 2>&1 &
               EOF
 }
 
