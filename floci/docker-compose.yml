@@ -20,6 +20,15 @@ services:
       - "127.0.0.1:6001:80" # your computer's port : load balancer's port
     networks:
       - floci-vpc
+  instance-forward:
+    image: alpine/socat
+    container_name: instance-forward
+    restart: unless-stopped
+    command: tcp-listen:8080,fork,reuseaddr tcp-connect:floci-aws-ec2-${INSTANCE_ID:-i-4601226a79eb4918d}:8080
+    ports:
+      - "127.0.0.1:6002:8080" # your computer's port : instance's port
+    networks:
+      - floci-vpc
 
 networks:
   floci-vpc:
